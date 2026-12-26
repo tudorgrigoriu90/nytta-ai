@@ -1,6 +1,6 @@
 /* Nytta AI
-   The idea: hot glass. Dark workshop at the top of every page, then cooled glass (pale blue-green) below.
-   Orange is heat and marks what you can act on. */
+   The idea: small glass houses at night with the light on, then pale glass in daylight below.
+   Orange is the light and marks what you can act on. */
 @font-face {
   font-family: "Familjen Grotesk";
   src: url("/assets/fonts/familjen-grotesk.woff2") format("woff2");
@@ -86,9 +86,8 @@ section { position: relative; }
 .glass.is-on { opacity: 1; }
 /* Shown only when WebGL is missing */
 .no-gl { background: var(--night) center / cover no-repeat; }
-.no-gl:has(.glass-gather) { background-image: url("/assets/glass/gather.webp"); }
-.no-gl:has(.glass-vessel) { background-image: url("/assets/glass/vessel.webp"); }
-.no-gl:has(.glass-drops) { background-image: url("/assets/glass/drops.webp"); }
+.no-gl:has(.glass-houses) { background-image: url("/assets/glass/houses.webp"); }
+.no-gl:has(.glass-house) { background-image: url("/assets/glass/house.webp"); }
 @media (max-width: 759px) {
   /* The glass sits above the words on small screens. */
   .hero-glass { padding: 0 0 48px; align-items: flex-end; min-height: 0; }
@@ -144,7 +143,7 @@ section { position: relative; }
 .stat .num span { color: #dd5518; }
 .stat .desc { display: block; font-size: 17px; line-height: 1.35; color: var(--gray); }
 
-/* A week before and after: cold to the left, hot to the right */
+/* A week before and after: dim to the left, lit to the right */
 .week { background: var(--night-2); color: var(--paper); padding: clamp(48px, 6vw, 80px) 0; }
 .week h2 { font-size: clamp(24px, 2.6vw, 34px); letter-spacing: -0.03em; margin-bottom: 28px; }
 .week-grid { display: grid; gap: 28px clamp(32px, 6vw, 96px); }
