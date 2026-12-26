@@ -6,7 +6,7 @@ Nytta AI marketing site — a static site with no build step; deployed as-is.
 
 - `/` front page, `/konsult/` consulting, `/appar/` app overview, `/nearby/` Nearby product page, `/om/` about and cookies. Shared `assets/style.css` and `assets/main.js`; header and footer are repeated in each page.
 - Every page exists in Swedish and English: `/en/`, `/en/consulting/`, `/en/apps/`, `/en/nearby/`, `/en/about/`. Change both, and keep the `hreflang` links and `sitemap.xml` in step.
-- Design idea: small glass houses with the light on, because Växjö is next to Glasriket: the houses are small businesses, the light is the technology. `assets/glass.js` draws them with WebGL (`data-form` on the canvas: `houses` or `house`); `assets/glass/*.webp` are the fallback images. Orange marks light and actions. Font: Familjen Grotesk, self-hosted.
+- Design idea: the hero shows the work itself, no metaphors. `/` and `/om/` have a system in four layers (hardware, database, backend and AI, interface) with a signal running through it; `/konsult/` has an email that becomes a quote. Inline SVG/HTML animated with CSS only. Orange marks the signal and actions. Font: Familjen Grotesk, self-hosted.
 - `nearby/privacy/`, `nearby/terms/` and `nearby/delete-account/` are generated from the `nearlife` repo. Do not edit them here.
 - Kubi's own page is `kubi.nytta-ai.se`, built from the `bokstavsjakt` repo.
 - No Arabic on the site. New pages go in `sitemap.xml` and, if important, `llms.txt`.

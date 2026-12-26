@@ -194,7 +194,7 @@
 <header class="site-header">
   <nav class="nav" aria-label="Huvudmeny">
     <a href="/" class="brand">
-      <svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="hot" cx=".42" cy=".62" r=".62"><stop offset="0" stop-color="#ffd27a"/><stop offset=".55" stop-color="#ff7a33"/><stop offset="1" stop-color="#c8431a"/></radialGradient></defs><circle cx="50" cy="50" r="44" fill="url(#hot)"/><path d="M27 40a28 28 0 0 1 18-16" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".85"/></svg>
+      <svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="#ff7a33"/></svg>
       <span>Nytta AI</span>
     </a>
     <div class="nav-links">
@@ -212,10 +212,9 @@
   <!-- ============================================
        HERO
        ============================================ -->
-  <section class="hero hero-glass">
-    <canvas class="glass glass-house" data-form="house" aria-hidden="true"></canvas>
+  <section class="hero hero-split">
     <div class="wrap">
-      <div>
+      <div class="hero-copy">
         <p class="eyebrow">
           AI-konsult i Växjö för småföretag
         </p>
@@ -242,7 +241,15 @@
           <span><strong>Den första analysen är kostnadsfri.</strong> Ni får en skriftlig plan som är er att behålla, även om vi inte går vidare tillsammans.</span>
         </div>
       </div>
-
+      <figure class="quote">
+        <div class="q-mail"><strong>Nytt mejl från en kund</strong><p>Hej! Vad kostar det att lägga 40 m² trägolv hos oss?</p></div>
+        <div class="q-draft">
+          <p class="q-head"><strong>Offert</strong><span class="q-tag">Förslag från AI</span></p>
+          <ul><li><span>Trägolv, 40 m²</span><span>18 000 kr</span></li><li><span>Arbete, 14 timmar</span><span>9 100 kr</span></li><li class="q-sum"><span>Summa</span><span>27 100 kr</span></li></ul>
+          <p class="q-foot"><span>Ni läser, ändrar och godkänner.</span><span class="q-send" aria-hidden="true">Skicka</span></p>
+        </div>
+        <figcaption>Exempel med påhittade siffror: från kundmejl till offert.</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -432,28 +439,28 @@
 
       <ol class="steps">
         <li class="step">
-          <svg class="step-art" viewBox="0 0 120 120" aria-hidden="true"><path d="M12 104h96" stroke="#0f2a2c" stroke-width="4" stroke-linecap="round"/><path d="M36 104V83h15v21z" fill="#ff7a33"/></svg>
+          <svg class="step-art" viewBox="0 0 120 120" aria-hidden="true"><path d="M20 26h80a8 8 0 0 1 8 8v44a8 8 0 0 1-8 8H56L36 104V86H20a8 8 0 0 1-8-8V34a8 8 0 0 1 8-8z" fill="none" stroke="#0f2a2c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M32 48h56" stroke="#ff7a33" stroke-width="7" stroke-linecap="round"/><path d="M32 66h34" stroke="#0f2a2c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg>
           <h3>
             Hör av er
           </h3>
           <p>Berätta kort om er verksamhet och era behov, så bokar vi ett första möte.</p>
         </li>
         <li class="step">
-          <svg class="step-art" viewBox="0 0 120 120" aria-hidden="true"><path d="M12 104h96" stroke="#0f2a2c" stroke-width="4" stroke-linecap="round"/><path d="M22 104V56L60 22l38 34v48z" fill="none" stroke="#0f2a2c" stroke-width="3" stroke-dasharray="6 7" stroke-linecap="round"/><path d="M36 104V83h15v21z" fill="#ff7a33"/></svg>
+          <svg class="step-art" viewBox="0 0 120 120" aria-hidden="true"><path d="M30 30h26v20H30zM30 78h26v20H30zM56 40h22v24M56 88h12" fill="none" stroke="#0f2a2c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="78" cy="78" r="18" fill="#ff7a33"/><circle cx="78" cy="78" r="18" fill="none" stroke="#0f2a2c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M91 91l15 15" stroke="#0f2a2c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg>
           <h3>
             Kostnadsfri analys
           </h3>
           <p>Vi går igenom era processer, system och mål för att se var behovet är störst.</p>
         </li>
         <li class="step">
-          <svg class="step-art" viewBox="0 0 120 120" aria-hidden="true"><path d="M12 104h96" stroke="#0f2a2c" stroke-width="4" stroke-linecap="round"/><path d="M22 104V56L60 22l38 34v48z" fill="#c7dbd7" stroke="#0f2a2c" stroke-width="3" stroke-linejoin="round"/><rect x="36" y="60" width="15" height="19" rx="2" fill="#8fb0ab"/><rect x="69" y="60" width="15" height="19" rx="2" fill="#8fb0ab"/><rect x="69" y="84" width="15" height="19" rx="2" fill="#8fb0ab"/><path d="M36 104V83h15v21z" fill="#8fb0ab"/><path d="M36 104V83h15v21z" fill="#ff7a33"/></svg>
+          <svg class="step-art" viewBox="0 0 120 120" aria-hidden="true"><path d="M28 14h48l18 18v74H28z" fill="none" stroke="#0f2a2c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M42 48l6 6 10-11M42 72l6 6 10-11" fill="none" stroke="#ff7a33" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M68 50h14M68 74h14M42 94h40" stroke="#0f2a2c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg>
           <h3>
             Ni får en plan
           </h3>
           <p>Ni får en skriftlig plan med rekommendationer och prioriteringar. Den är er att behålla.</p>
         </li>
         <li class="step">
-          <svg class="step-art" viewBox="0 0 120 120" aria-hidden="true"><path d="M12 104h96" stroke="#0f2a2c" stroke-width="4" stroke-linecap="round"/><path d="M76 36V18h11v28z" fill="#8c2415"/><path d="M22 104V56L60 22l38 34v48z" fill="#b8321b"/><rect x="36" y="60" width="15" height="19" rx="2" fill="#ffd07a"/><rect x="69" y="60" width="15" height="19" rx="2" fill="#ffd07a"/><rect x="69" y="84" width="15" height="19" rx="2" fill="#ffd07a"/><path d="M36 104V83h15v21z" fill="#ffd07a"/></svg>
+          <svg class="step-art" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 58l46 21-46 21-46-21z" fill="#c7dbd7" stroke="#0f2a2c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M60 39l46 21-46 21-46-21z" fill="#5f8a88" stroke="#0f2a2c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M60 18l46 21-46 21-46-21z" fill="#ff7a33" stroke="#0f2a2c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg>
           <h3>
             Vi bygger och levererar
           </h3>
@@ -538,6 +545,5 @@
   </div>
 </div>
 <script src="/assets/main.js"></script>
-<script src="/assets/glass.js" defer></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 /* Nytta AI
-   The idea: small glass houses at night with the light on, then pale glass in daylight below.
-   Orange is the light and marks what you can act on. */
+   The hero shows the work itself: a system in layers, or an email that becomes a quote.
+   Orange is the signal and marks what you can act on. */
 @font-face {
   font-family: "Familjen Grotesk";
   src: url("/assets/fonts/familjen-grotesk.woff2") format("woff2");
@@ -77,26 +77,78 @@ section { position: relative; }
 .hero-note > svg { display: none; }
 .hero-note strong { color: var(--paper); font-weight: 600; }
 
-.hero-glass { display: flex; align-items: center; min-height: min(78svh, 760px); }
-.hero-glass .wrap { width: 100%; }
-.hero-home { min-height: calc(100svh - 74px); padding: 48px 0 40px; }
-.hero-home .wrap { display: flex; flex-direction: column; justify-content: center; min-height: inherit; }
-.glass-note { font-size: 17px; color: var(--mist); max-width: 46ch; margin-top: clamp(40px, 7vh, 88px); }
-.glass { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.9s ease; }
-.glass.is-on { opacity: 1; }
-/* Shown only when WebGL is missing */
-.no-gl { background: var(--night) center / cover no-repeat; }
-.no-gl:has(.glass-houses) { background-image: url("/assets/glass/houses.webp"); }
-.no-gl:has(.glass-house) { background-image: url("/assets/glass/house.webp"); }
-@media (max-width: 759px) {
-  /* The glass sits above the words on small screens. */
-  .hero-glass { padding: 0 0 48px; align-items: flex-end; min-height: 0; }
-  .hero-glass .wrap, .hero-home .wrap { padding-top: min(60vw, 350px); min-height: 0; }
-  .no-gl { background-size: auto 340px; background-position: 88% 0; }
-  .glass { height: min(88vw, 420px); -webkit-mask-image: linear-gradient(#000 62%, transparent); mask-image: linear-gradient(#000 62%, transparent); }
-  .hero-glass .eyebrow { color: var(--paper); }
-  .glass-note { margin-top: 40px; }
+.hero-split { padding: clamp(40px, 5vw, 72px) 0; }
+.hero-split .wrap { display: grid; gap: 48px 40px; align-items: center; }
+.hero-split figure { margin: 0; }
+.hero-split figcaption { font-size: 17px; line-height: 1.4; color: var(--mist); }
+@media (min-width: 960px) {
+  .hero-split .wrap { grid-template-columns: 1fr 1.08fr; }
+  .hero-split h1 { font-size: clamp(48px, 5.5vw, 80px); }
 }
+
+/* One system taken apart: a reading travels from the sensor up to the screen */
+.stack { display: grid; gap: 22px; }
+.stack svg { width: 100%; max-width: 440px; height: auto; margin: 0 auto; overflow: visible; }
+.stack ul { display: flex; flex-direction: column-reverse; gap: 12px; }
+.stack li strong { font-weight: 600; font-size: 19px; }
+.stack li span { color: var(--mist); }
+@media (min-width: 600px) {
+  .stack { grid-template-columns: 64% 1fr; column-gap: 14px; position: relative; }
+  .stack svg { max-width: none; }
+  .stack ul { display: block; position: relative; }
+  .stack li { position: absolute; left: 0; right: 0; line-height: 1.25; font-size: 17px; transform: translateY(-14px); }
+  .stack li strong { display: block; margin-bottom: 4px; }
+  .stack .s4 { top: 18.8%; } .stack .s3 { top: 39.3%; } .stack .s2 { top: 59.9%; } .stack .s1 { top: 80.4%; }
+  .stack figcaption { grid-column: 1 / -1; }
+}
+.pulse { fill: none; stroke: var(--orange); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 30 200; stroke-dashoffset: -110; }
+@media (prefers-reduced-motion: no-preference) {
+  .l4 { animation: open4 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+  .l3 { animation: open3 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+  .l1 { animation: open1 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+  .h1 { animation: hot1 11s 0.9s infinite both; } .s1 { animation: tell1 11s 0.9s infinite both; }
+  .h2 { animation: hot2 11s 0.9s infinite both; } .s2 { animation: tell2 11s 0.9s infinite both; }
+  .h3 { animation: hot3 11s 0.9s infinite both; } .s3 { animation: tell3 11s 0.9s infinite both; }
+  .h4 { animation: hot4 11s 0.9s infinite both; } .s4 { animation: tell4 11s 0.9s infinite both; }
+  .p1 { animation: run1 11s 0.9s linear infinite both; }
+  .p2 { animation: run2 11s 0.9s linear infinite both; }
+  .p3 { animation: run3 11s 0.9s linear infinite both; }
+}
+@keyframes open4 { from { transform: translateY(190px); } }
+@keyframes open3 { from { transform: translateY(65px); } }
+@keyframes open1 { from { transform: translateY(-125px); } }
+@keyframes hot1 { 0%, 4% { opacity: 0.38; } 9%, 94% { opacity: 1; } 100% { opacity: 0.38; } }
+@keyframes tell1 { 0%, 4% { opacity: 0.8; } 9%, 94% { opacity: 1; } 100% { opacity: 0.8; } }
+@keyframes hot2 { 0%, 22% { opacity: 0.38; } 27%, 94% { opacity: 1; } 100% { opacity: 0.38; } }
+@keyframes tell2 { 0%, 22% { opacity: 0.8; } 27%, 94% { opacity: 1; } 100% { opacity: 0.8; } }
+@keyframes hot3 { 0%, 40% { opacity: 0.38; } 45%, 94% { opacity: 1; } 100% { opacity: 0.38; } }
+@keyframes tell3 { 0%, 40% { opacity: 0.8; } 45%, 94% { opacity: 1; } 100% { opacity: 0.8; } }
+@keyframes hot4 { 0%, 58% { opacity: 0.38; } 63%, 94% { opacity: 1; } 100% { opacity: 0.38; } }
+@keyframes tell4 { 0%, 58% { opacity: 0.8; } 63%, 94% { opacity: 1; } 100% { opacity: 0.8; } }
+@keyframes run1 { 0%, 12% { stroke-dashoffset: 30; } 23%, 100% { stroke-dashoffset: -110; } }
+@keyframes run2 { 0%, 30% { stroke-dashoffset: 30; } 41%, 100% { stroke-dashoffset: -110; } }
+@keyframes run3 { 0%, 48% { stroke-dashoffset: 30; } 59%, 100% { stroke-dashoffset: -110; } }
+
+/* A customer email becomes a quote */
+.quote { display: grid; gap: 0; max-width: 560px; margin-inline: auto !important; width: 100%; }
+.q-mail { background: var(--night-2); border: 1px solid rgba(169, 190, 188, 0.28); border-radius: 22px 22px 22px 4px; padding: 22px 26px 40px; width: 86%; }
+.q-mail strong { color: var(--mist); font-weight: 400; font-size: 17px; }
+.q-mail p { font-size: 21px; line-height: 1.3; margin-top: 6px; }
+.q-draft { background: var(--paper); color: var(--ink); border-radius: 24px; padding: 26px 28px; width: 90%; margin: -20px 0 26px auto; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45); }
+.q-head, .q-foot, .q-draft li { display: flex; justify-content: space-between; align-items: center; gap: 10px 16px; }
+.q-head { margin-bottom: 12px; flex-wrap: wrap; }
+.q-head strong { font-size: 30px; font-weight: 600; letter-spacing: -0.03em; }
+.q-tag { background: var(--paper-dim); border-radius: 99px; padding: 5px 14px; font-size: 16px; }
+.q-draft li { padding: 12px 0; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.q-draft li span:last-child { white-space: nowrap; }
+.q-draft .q-sum { border-top: 1.5px solid var(--ink); font-weight: 600; font-size: 24px; letter-spacing: -0.02em; }
+.q-foot { margin-top: 14px; color: var(--gray); font-size: 17px; line-height: 1.3; }
+.q-send { background: var(--orange); color: var(--night); font-weight: 600; border-radius: 99px; padding: 11px 24px; }
+@media (prefers-reduced-motion: no-preference) {
+  .q-mail { animation: rise 0.7s 0.1s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+  .q-draft { animation: rise 0.8s 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(26px); } }
 
 /* ---------- Buttons ---------- */
 .btn { display: inline-flex; align-items: center; gap: 10px; font: 600 18px/1.2 var(--font); padding: 15px 26px; border-radius: var(--radius); border: 1.5px solid transparent; cursor: pointer; transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease; }
