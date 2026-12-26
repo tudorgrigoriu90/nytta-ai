@@ -2,7 +2,12 @@
 
 ## Project
 
-Nytta AI marketing site — a static single-page site (`index.html`, `assets/style.css`, `assets/main.js`). No build step; deployed as-is.
+Nytta AI marketing site — a static site with no build step; deployed as-is.
+
+- `/` front page, `/konsult/` consulting (Swedish + English), `/appar/` app overview, `/nearby/` Nearby product page, `/om/` about and cookies. Shared `assets/style.css` and `assets/main.js`; header and footer are repeated in each page.
+- `nearby/privacy/`, `nearby/terms/` and `nearby/delete-account/` are generated from the `nearlife` repo. Do not edit them here.
+- Kubi's own page is `kubi.nytta-ai.se`, built from the `bokstavsjakt` repo.
+- No Arabic on the site. New pages go in `sitemap.xml` and, if important, `llms.txt`.
 
 ## Git workflow
 

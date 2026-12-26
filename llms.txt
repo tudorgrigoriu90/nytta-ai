@@ -1,35 +1,20 @@
 # Nytta AI
 
-> AI consulting for small businesses in Sweden. Free first analysis, then software & IoT hardware implementation if you want it.
+> Nytta AI is a software and IoT company in Växjö, Sweden. It does consulting for small businesses (AI, software, hardware) and builds its own Android apps: Nearby and Kubi.
 
-Nytta AI is a software and hardware (IoT) consulting firm based in Sweden. We help small businesses identify where AI can realistically improve their operations — saving time, money, or eliminating repetitive work. The first analysis is always free and the client keeps the written plan regardless of whether they proceed.
+## Consulting
 
-## Services
+- [Consulting for small businesses](https://nytta-ai.se/konsult/): helps small companies use AI or improve the workflows they already have. The first analysis is always free (0 kr) and the client keeps the written plan. Implementation is priced per case.
+- Areas: backend, frontend, databases, hardware and IoT. Over 50 years of combined experience.
+- Languages: Swedish and English.
 
-- **Free AI Readiness Analysis**: We walk through your operations and pinpoint where AI could save time or cut costs. No charge, no obligation.
-- **Custom AI Plan**: A written, concrete plan tailored to your specific business — not a template.
-- **Software & Hardware (IoT) Implementation**: We build the solution ourselves — chatbots, automation tools, IoT sensor networks, and more. Built, connected, handed over working.
+## Apps
 
-## Pricing
+- [Nearby: Naturalmanacka](https://nytta-ai.se/nearby/): nature app for Android, live on Google Play. Shows which animals and plants are active in your Swedish county this season. Over 10,000 species, no ads. Free, with optional one-time purchases. Google Play: https://play.google.com/store/apps/details?id=com.nearlife.nearby
+- [Kubi](https://kubi.nytta-ai.se/): Swedish "Stad, land, flod" word game to play with friends in real time. Playable now in the browser at https://kubi.nytta-ai.se/play/ ; the Android app is in internal testing and coming soon to Google Play. No ads.
 
-- First analysis: always free (0 kr)
-- Implementation: scoped and priced per case — no fixed packages
+## Company
 
-## About
-
-- 15+ years combined experience in software and hardware/IoT
-- Engineers first, advisors second — advice grounded in what can actually be built
-- Based in Sweden; work in Swedish, English, and Arabic
-- Direct contact only — phone and WhatsApp, no contact forms
-
-## Contact
-
-- Phone / WhatsApp: +46 707 97 55 92
-- Website: https://nytta-ai.se/
-
-## Process
-
-1. Reach out by phone or WhatsApp
-2. Free analysis — we learn how your business runs today
-3. You receive a written AI plan (yours to keep)
-4. Optional: we build the implementation together
+- [About Nytta AI](https://nytta-ai.se/om/)
+- Phone and WhatsApp: +46 707 97 55 92
+- Email: info@nytta-ai.se

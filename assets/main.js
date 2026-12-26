@@ -1,68 +1,107 @@
+/* Language switch: only on pages that carry both languages (/konsult/). */
 (function () {
   "use strict";
-
-  var RTL_LANGS = ["ar"];
-  var STORAGE_KEY = "nytta-lang";
-
-  var PAGE_META = {
-    en: {
-      title: "Nytta AI — AI Consulting for Small Business",
-      description: "Nytta AI helps small businesses add AI to their daily work. Free first analysis — you get a written plan either way. Call or WhatsApp +46 707 97 55 92."
-    },
-    sv: {
-      title: "Nytta AI — AI-rådgivning för småföretag",
-      description: "Nytta AI hjälper småföretag att använda AI i det dagliga arbetet. Kostnadsfri första analys — ni får en skriftlig plan oavsett. Ring eller WhatsApp +46 707 97 55 92."
-    },
-    ar: {
-      title: "Nytta AI — استشارات الذكاء الاصطناعي للشركات الصغيرة",
-      description: "تساعد Nytta AI الشركات الصغيرة على إضافة الذكاء الاصطناعي إلى عملها اليومي. التحليل الأول مجاني. اتصل أو واتساب ‎+46 707 97 55 92."
-    }
+  var KEY = "nytta-lang";
+  var EN = {
+    title: "AI consulting for small businesses – free analysis | Nytta AI",
+    description: "AI consultants in Växjö, Sweden. Free first analysis and a written plan. We build software, AI and IoT. Call +46 707 97 55 92."
   };
 
-  function applyLang(lang) {
-    document.documentElement.setAttribute("lang", lang);
-    document.documentElement.setAttribute(
-      "dir",
-      RTL_LANGS.indexOf(lang) > -1 ? "rtl" : "ltr"
-    );
-    document.querySelectorAll(".lang-switch button").forEach(function (btn) {
-      var isCurrent = btn.getAttribute("data-lang") === lang;
-      btn.setAttribute("aria-current", isCurrent ? "true" : "false");
-    });
-    var meta = PAGE_META[lang] || PAGE_META.sv;
+  // The front page used to hold these sections; keep old links working.
+  if (location.pathname === "/" && /^#(about|process)$/.test(location.hash)) {
+    location.replace("/konsult/" + location.hash);
+    return;
+  }
+
+  var buttons = document.querySelectorAll(".lang-switch button");
+  if (!buttons.length) return;
+  var desc = document.querySelector('meta[name="description"]');
+  var SV = { title: document.title, description: desc.content };
+
+  function apply(lang) {
+    var meta = lang === "en" ? EN : SV;
+    document.documentElement.lang = lang;
     document.title = meta.title;
-    var descEl = document.querySelector('meta[name="description"]');
-    if (descEl) descEl.setAttribute("content", meta.description);
-    try {
-      localStorage.setItem(STORAGE_KEY, lang);
-    } catch (e) {
-      /* storage unavailable, ignore */
-    }
+    desc.content = meta.description;
+    buttons.forEach(function (b) {
+      b.setAttribute("aria-current", b.dataset.lang === lang ? "true" : "false");
+    });
+    try { localStorage.setItem(KEY, lang); } catch (e) { /* storage unavailable */ }
   }
 
-  function detectInitialLang() {
-    try {
-      var stored = localStorage.getItem(STORAGE_KEY);
-      if (stored) return stored;
-    } catch (e) {
-      /* ignore */
-    }
-    var nav = (navigator.language || "sv").slice(0, 2).toLowerCase();
-    if (nav === "en") return "en";
-    if (nav === "ar") return "ar";
-    return "sv";
+  // Swedish unless the visitor chose English, so crawlers always see the Swedish page.
+  var chosen = new URLSearchParams(location.search).get("lang");
+  try { chosen = chosen || localStorage.getItem(KEY); } catch (e) { /* storage unavailable */ }
+  if (chosen === "en") apply("en");
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () { apply(b.dataset.lang); });
+  });
+})();
+
+/* Google Analytics loads only after the visitor accepts. */
+(function () {
+  "use strict";
+  var KEY = "nytta-consent";
+  var GA = "G-Z74DY21T9E";
+  var box;
+
+  function read() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+
+  function loadAnalytics() {
+    window["ga-disable-" + GA] = false;
+    if (window.gtag) return;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", GA);
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA;
+    document.head.appendChild(s);
   }
 
-  document.addEventListener("DOMContentLoaded", function () {
-    applyLang(detectInitialLang());
-
-    document.querySelectorAll(".lang-switch button").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        applyLang(btn.getAttribute("data-lang"));
+  function stopAnalytics() {
+    window["ga-disable-" + GA] = true;
+    document.cookie.split("; ").forEach(function (c) {
+      var name = c.split("=")[0];
+      if (name.indexOf("_ga") !== 0) return;
+      ["", "; domain=" + location.hostname, "; domain=." + location.hostname].forEach(function (d) {
+        document.cookie = name + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/" + d;
       });
     });
+  }
 
-  });
+  function choose(value) {
+    try { localStorage.setItem(KEY, value); } catch (e) { /* storage unavailable */ }
+    box.hidden = true;
+    if (value === "yes") loadAnalytics(); else stopAnalytics();
+  }
+
+  function ask() {
+    if (!box) {
+      var en = document.documentElement.lang === "en";
+      box = document.createElement("div");
+      box.className = "consent";
+      box.setAttribute("role", "region");
+      box.setAttribute("aria-label", "Cookies");
+      box.innerHTML = '<div class="consent-inner"><p>' +
+        (en ? 'May we use Google Analytics cookies to see how the site is used? <a href="/om/#cookies">Read more (Swedish)</a>'
+            : 'Får vi använda cookies från Google Analytics för att se hur webbplatsen används? <a href="/om/#cookies">Läs mer</a>') +
+        '</p><div class="consent-actions"><button type="button" class="btn btn-secondary" data-consent="no">' + (en ? "No thanks" : "Nej tack") +
+        '</button><button type="button" class="btn btn-secondary" data-consent="yes">' + (en ? "Accept" : "Godkänn") + "</button></div></div>";
+      document.body.appendChild(box);
+      box.addEventListener("click", function (e) {
+        var v = e.target.getAttribute("data-consent");
+        if (v) choose(v);
+      });
+    }
+    box.hidden = false;
+  }
+
+  var saved = read();
+  if (saved === "yes") loadAnalytics();
+  else if (saved !== "no") ask();
+  document.querySelectorAll("[data-consent-open]").forEach(function (b) { b.addEventListener("click", ask); });
 })();
 
 (function () {
@@ -82,6 +121,8 @@
   }
 
   function showPopup() {
+    // Never on top of the consent question.
+    if (document.querySelector(".consent:not([hidden])")) return;
     if (getCookie(POPUP_COOKIE)) return;
     popup.hidden = false;
     popup.offsetHeight;
