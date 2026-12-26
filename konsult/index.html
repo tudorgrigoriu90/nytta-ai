@@ -21,6 +21,8 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
+<meta name="theme-color" content="#0b1517" />
+<link rel="preload" href="/assets/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="/assets/style.css" />
 <script type="application/ld+json">
 {
@@ -192,7 +194,7 @@
 <header class="site-header">
   <nav class="nav" aria-label="Huvudmeny">
     <a href="/" class="brand">
-      <svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#1a1a1a"/><circle cx="50" cy="50" r="16" fill="#D97757"/></svg>
+      <svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="hot" cx=".42" cy=".62" r=".62"><stop offset="0" stop-color="#ffd27a"/><stop offset=".55" stop-color="#ff7a33"/><stop offset="1" stop-color="#c8431a"/></radialGradient></defs><circle cx="50" cy="50" r="44" fill="url(#hot)"/><path d="M27 40a28 28 0 0 1 18-16" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".85"/></svg>
       <span>Nytta AI</span>
     </a>
     <div class="nav-links">
@@ -200,6 +202,7 @@
       <a href="/appar/">Våra appar</a>
       <a href="/om/">Om oss</a>
       <a href="/en/consulting/" lang="en" hreflang="en">English</a>
+      <a class="nav-call" href="tel:+46707975592">0707 97 55 92</a>
     </div>
   </nav>
 </header>
@@ -209,8 +212,9 @@
   <!-- ============================================
        HERO
        ============================================ -->
-  <section class="hero">
-    <div class="wrap hero-grid">
+  <section class="hero hero-glass">
+    <canvas class="glass glass-vessel" data-form="vessel" aria-hidden="true"></canvas>
+    <div class="wrap">
       <div>
         <p class="eyebrow">
           AI-konsult i Växjö för småföretag
@@ -239,47 +243,23 @@
         </div>
       </div>
 
-      <!-- Signature element: before/after workflow card -->
-      <div class="flow-card" aria-hidden="true">
-        <div class="flow-label">
-          EXEMPEL: EN VECKA FÖRE OCH EFTER
-        </div>
+    </div>
+  </section>
 
-        <div class="flow-row is-before">
-          <span class="dot"></span>
-          <span class="label">Sorterar kundmejl för hand</span>
-          <span class="flow-time">4h</span>
-        </div>
-        <div class="flow-row is-before">
-          <span class="dot"></span>
-          <span class="label">Skriver samma offert om och om igen</span>
-          <span class="flow-time">3h</span>
-        </div>
-        <div class="flow-row is-before">
-          <span class="dot"></span>
-          <span class="label">Lager räknas för hand på papper</span>
-          <span class="flow-time">2h</span>
-        </div>
-
-        <div class="flow-arrow">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
-        </div>
-
-        <div class="flow-row is-after">
-          <span class="dot"></span>
-          <span class="label">AI föreslår svar, du godkänner</span>
-          <span class="flow-time">20m</span>
-        </div>
-        <div class="flow-row is-after">
-          <span class="dot"></span>
-          <span class="label">Offert skapas från ett formulär</span>
-          <span class="flow-time">5m</span>
-        </div>
-        <div class="flow-row is-after">
-          <span class="dot"></span>
-          <span class="label">IoT-sensorer räknar lager automatiskt</span>
-          <span class="flow-time">0h</span>
-        </div>
+  <section class="week" id="week">
+    <div class="wrap">
+      <h2>Exempel: en vecka före och efter</h2>
+      <div class="week-grid">
+        <ul class="week-before" aria-label="Före">
+          <li><span>Sorterar kundmejl för hand</span><span class="time">4 h</span></li>
+          <li><span>Skriver samma offert om och om igen</span><span class="time">3 h</span></li>
+          <li><span>Lager räknas för hand på papper</span><span class="time">2 h</span></li>
+        </ul>
+        <ul class="week-after" aria-label="Efter">
+          <li><span>AI föreslår svar, du godkänner</span><span class="time">20 min</span></li>
+          <li><span>Offert skapas från ett formulär</span><span class="time">5 min</span></li>
+          <li><span>IoT-sensorer räknar lager automatiskt</span><span class="time">0 h</span></li>
+        </ul>
       </div>
     </div>
   </section>
@@ -293,7 +273,7 @@
         <p class="eyebrow">
           Vilka vi är
         </p>
-        <h2 style="font-family:var(--font-display);font-size:clamp(24px,3vw,32px);font-weight:600;letter-spacing:-0.02em;margin:0 0 18px;">
+        <h2>
           Tekniska partner, inte bara utvecklare som utför beställningar
         </h2>
 
@@ -450,36 +430,36 @@
         </h2>
       </div>
 
-      <div class="steps">
-        <div class="step">
-          <div class="step-num">01</div>
-          <h4>
+      <ol class="steps">
+        <li class="step">
+          <svg class="step-art" viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="ga" cx=".45" cy=".68" r=".7"><stop offset="0" stop-color="#ffe19a"/><stop offset=".5" stop-color="#ff8b3d"/><stop offset="1" stop-color="#d9481a"/></radialGradient></defs><path d="M60 78c-20 0-31-12-30-27 1-14 14-24 31-23 18 1 30 12 29 26-1 15-12 24-30 24z" fill="url(#ga)"/><path d="M42 47c3-6 8-9 14-10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/></svg>
+          <h3>
             Hör av er
-          </h4>
+          </h3>
           <p>Berätta kort om er verksamhet och era behov, så bokar vi ett första möte.</p>
-        </div>
-        <div class="step">
-          <div class="step-num">02</div>
-          <h4>
+        </li>
+        <li class="step">
+          <svg class="step-art" viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="gb" cx=".45" cy=".68" r=".7"><stop offset="0" stop-color="#ffc873"/><stop offset=".5" stop-color="#ff7a33"/><stop offset="1" stop-color="#a63a1c"/></radialGradient></defs><path d="M60 96c-24 0-36-16-36-36 0-21 15-37 36-37s36 16 36 37c0 20-12 36-36 36z" fill="url(#gb)"/><path d="M37 56c2-11 8-18 17-20" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/></svg>
+          <h3>
             Kostnadsfri analys
-          </h4>
+          </h3>
           <p>Vi går igenom era processer, system och mål för att se var behovet är störst.</p>
-        </div>
-        <div class="step">
-          <div class="step-num">03</div>
-          <h4>
+        </li>
+        <li class="step">
+          <svg class="step-art" viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="gc" cx=".45" cy=".68" r=".7"><stop offset="0" stop-color="#ff9a52"/><stop offset=".5" stop-color="#a9583d"/><stop offset="1" stop-color="#2b6f70"/></radialGradient></defs><path d="M60 104c-23 0-33-13-33-29 0-17 17-23 21-38 1-6 0-12 0-17h24c0 5-1 11 0 17 4 15 21 21 21 38 0 16-10 29-33 29z" fill="url(#gc)"/><path d="M38 76c1-8 9-13 14-22" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/></svg>
+          <h3>
             Ni får en plan
-          </h4>
+          </h3>
           <p>Ni får en skriftlig plan med rekommendationer och prioriteringar. Den är er att behålla.</p>
-        </div>
-        <div class="step">
-          <div class="step-num">04</div>
-          <h4>
+        </li>
+        <li class="step">
+          <svg class="step-art" viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="gd" cx=".45" cy=".68" r=".7"><stop offset="0" stop-color="#ffa65e"/><stop offset=".5" stop-color="#4f8f8d"/><stop offset="1" stop-color="#17494b"/></radialGradient></defs><path d="M40 108c-10-6-15-15-15-26 0-19 21-24 24-41 1-6-1-10-8-16-3-3-2-6 2-6h34c4 0 5 3 2 6-7 6-9 10-8 16 3 17 24 22 24 41 0 11-5 20-15 26z" fill="url(#gd)"/><path d="M36 82c1-10 11-15 16-26" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/></svg>
+          <h3>
             Vi bygger och levererar
-          </h4>
+          </h3>
           <p>Väljer ni att gå vidare kommer vi överens om omfattning och pris. Sedan utvecklar vi lösningen i nära dialog med er.</p>
-        </div>
-      </div>
+        </li>
+      </ol>
     </div>
   </section>
 
@@ -503,7 +483,7 @@
   <!-- ============================================
        CONTACT
        ============================================ -->
-  <section class="section section-alt" id="contact">
+  <section class="section section-night" id="contact">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">
@@ -515,47 +495,10 @@
         <p>Ja, vi lägger ut vårt telefonnummer, för vi är alltid tillgängliga. Ni pratar direkt med dem som gör jobbet.</p>
       </div>
 
-      <div class="contact-grid">
-        <a class="contact-card" href="tel:+46707975592">
-          <div class="icon-wrap">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          </div>
-          <h3>
-            Ring
-          </h3>
-          <div class="num">+46 707 97 55 92</div>
-          <p class="desc">Direktnummer till oss.</p>
-          <span class="go">
-            Ring +46 707 97 55 92
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </span>
-        </a>
-
-        <a class="contact-card" href="https://wa.me/46707975592" target="_blank" rel="noopener">
-          <div class="icon-wrap">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 6.32A8.86 8.86 0 0 0 12.07 4a8.94 8.94 0 0 0-7.76 13.4L3 21l3.7-1.3a8.93 8.93 0 0 0 5.37 1.8h0a8.94 8.94 0 0 0 8.93-8.94 8.86 8.86 0 0 0-2.6-6.24zM12.07 19.9h0a7.41 7.41 0 0 1-4.5-1.55l-.32-.2-2.7.93.9-2.63-.21-.32a7.43 7.43 0 1 1 13.78-3.93 7.4 7.4 0 0 1-6.95 7.7zm4.07-5.56c-.22-.11-1.31-.65-1.51-.72s-.35-.11-.5.11-.58.72-.71.87-.26.16-.48.05a6.09 6.09 0 0 1-1.8-1.1 6.7 6.7 0 0 1-1.24-1.55c-.13-.22 0-.34.1-.45s.22-.26.32-.39a1.5 1.5 0 0 0 .22-.36.4.4 0 0 0 0-.38c-.05-.11-.5-1.2-.69-1.65s-.37-.37-.5-.38h-.43a.82.82 0 0 0-.6.28 2.5 2.5 0 0 0-.78 1.86 4.34 4.34 0 0 0 .91 2.3 9.93 9.93 0 0 0 3.8 3.36c.53.23.94.36 1.26.47a3 3 0 0 0 1.39.09 2.28 2.28 0 0 0 1.5-1.06 1.86 1.86 0 0 0 .13-1.06c-.05-.1-.2-.16-.42-.27z"/></svg>
-          </div>
-          <h3>WhatsApp</h3>
-          <div class="num">+46 707 97 55 92</div>
-          <p class="desc">Skriv till oss när det passar er.</p>
-          <span class="go">
-            Öppna WhatsApp-chatt
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </span>
-        </a>
-
-        <a class="contact-card" href="mailto:info@nytta-ai.se?subject=Kostnadsfri%20analys">
-          <div class="icon-wrap">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
-          </div>
-          <h3>Mejla</h3>
-          <div class="num">info@nytta-ai.se</div>
-          <p class="desc">Beskriv kort vad ni behöver hjälp med.</p>
-          <span class="go">
-            Skriv ett mejl
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </span>
-        </a>
+      <a class="big-phone" href="tel:+46707975592">0707 97 55 92</a>
+      <div class="hero-actions">
+        <a class="btn btn-secondary" href="https://wa.me/46707975592" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn btn-secondary" href="mailto:info@nytta-ai.se">info@nytta-ai.se</a>
       </div>
     </div>
   </section>
@@ -595,5 +538,6 @@
   </div>
 </div>
 <script src="/assets/main.js"></script>
+<script src="/assets/glass.js" defer></script>
 </body>
 </html>

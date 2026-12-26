@@ -21,6 +21,8 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
+<meta name="theme-color" content="#0b1517" />
+<link rel="preload" href="/assets/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="/assets/style.css" />
 <script type="application/ld+json">
 {
@@ -124,7 +126,7 @@
 <header class="site-header">
   <nav class="nav" aria-label="Main menu">
     <a href="/en/" class="brand">
-      <svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#1a1a1a"/><circle cx="50" cy="50" r="16" fill="#D97757"/></svg>
+      <svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="hot" cx=".42" cy=".62" r=".62"><stop offset="0" stop-color="#ffd27a"/><stop offset=".55" stop-color="#ff7a33"/><stop offset="1" stop-color="#c8431a"/></radialGradient></defs><circle cx="50" cy="50" r="44" fill="url(#hot)"/><path d="M27 40a28 28 0 0 1 18-16" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".85"/></svg>
       <span>Nytta AI</span>
     </a>
     <div class="nav-links">
@@ -132,6 +134,7 @@
       <a href="/en/apps/" aria-current="page">Our apps</a>
       <a href="/en/about/">About</a>
       <a href="/appar/" lang="sv" hreflang="sv">Svenska</a>
+      <a class="nav-call" href="tel:+46707975592">+46 707 97 55 92</a>
     </div>
   </nav>
 </header>
@@ -146,15 +149,21 @@
   </section>
   <section class="section">
     <div class="wrap"><div class="app-grid">
-        <article class="app-card" id="nearby">
+        <article class="app-panel app-nearby" id="nearby">
+          <div class="app-copy">
           <div class="app-top"><img src="/assets/apps/nearby-icon.webp" width="72" height="72" alt="Nearby icon: a blue tit in a map pin" /><div><h3>Nearby</h3><span class="badge badge-live">On Google Play</span></div></div>
           <p>Discover the animals and plants that are active in your Swedish county this season. Over 10,000 species and no ads.</p>
           <div class="hero-actions"><a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.nearlife.nearby" target="_blank" rel="noopener">Get it on Google Play</a><a class="btn btn-secondary" href="/en/nearby/">More about Nearby</a></div>
+          </div>
+          <div class="app-shots"><img class="p1" src="/assets/apps/phone-nearby-en-1.webp" width="520" height="924" loading="lazy" alt="Nearby: species active this week" /><img class="p2" src="/assets/apps/phone-nearby-en-2.webp" width="520" height="924" loading="lazy" alt="Nearby: species card for European perch" /></div>
         </article>
-        <article class="app-card" id="kubi">
+        <article class="app-panel app-kubi" id="kubi">
+          <div class="app-copy">
           <div class="app-top"><img src="/assets/apps/kubi-icon.webp" width="72" height="72" alt="Kubi icon: a winking red letter cube" /><div><h3>Kubi</h3><span class="badge badge-live">Play in the browser</span> <span class="badge">Coming soon to Android</span></div></div>
           <p>The classic categories word game (Stad, land, flod in Swedish), played in real time with friends and family. There is a new challenge every day. Play it on the web now. The Android app is in internal testing.</p>
           <div class="hero-actions"><a class="btn btn-primary" href="https://kubi.nytta-ai.se/play/">Play Kubi now</a><a class="btn btn-secondary" href="mailto:info@nytta-ai.se?subject=Become%20a%20Kubi%20tester">Test the Android app</a><a class="btn btn-secondary" href="https://kubi.nytta-ai.se/">Read more</a></div>
+          </div>
+          <div class="app-shots"><img class="p1" src="/assets/apps/phone-kubi-1.webp" width="520" height="1030" loading="lazy" alt="Kubi: a round with the letter S" /><img class="p2" src="/assets/apps/phone-kubi-2.webp" width="520" height="1030" loading="lazy" alt="Kubi: home screen with the daily challenge" /></div>
         </article>
     </div></div>
   </section>
