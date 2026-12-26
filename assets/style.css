@@ -86,7 +86,7 @@ section { position: relative; }
   .hero-split h1 { font-size: clamp(48px, 5.5vw, 80px); }
 }
 
-/* One system taken apart: a reading travels from the sensor up to the screen */
+/* One system taken apart: a signal travels from the hardware up to the screen */
 .stack { display: grid; gap: 22px; }
 .stack svg { width: 100%; max-width: 440px; height: auto; margin: 0 auto; overflow: visible; }
 .stack ul { display: flex; flex-direction: column-reverse; gap: 12px; }
@@ -101,30 +101,41 @@ section { position: relative; }
   .stack .s4 { top: 18.8%; } .stack .s3 { top: 39.3%; } .stack .s2 { top: 59.9%; } .stack .s1 { top: 80.4%; }
   .stack figcaption { grid-column: 1 / -1; }
 }
+/* Five ideas to choose between. All share one grid cell, so nothing jumps when switching. */
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+.tabs button { font: inherit; font-size: 17px; line-height: 1.2; color: var(--paper); background: none; border: 1px solid rgba(169, 190, 188, 0.45); border-radius: 99px; padding: 11px 17px; cursor: pointer; transition: background 0.15s ease; }
+.tabs button:hover { background: rgba(169, 190, 188, 0.16); }
+.tabs button[aria-selected="true"] { background: var(--paper); border-color: var(--paper); color: var(--ink); font-weight: 600; }
+@media (max-width: 480px) { .tabs { gap: 6px 4px; } .tabs button { font-size: 16px; padding: 11px 10px; } }
+.ideas { display: grid; }
+.ideas > .stack { grid-area: 1 / 1; min-width: 0; align-content: start; visibility: hidden; opacity: 0; transition: opacity 0.35s ease; }
+.ideas > .is-on { visibility: visible; opacity: 1; }
+.idea-title { grid-column: 1 / -1; font-size: 26px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+.show figcaption { margin-top: 22px; }
 .pulse { fill: none; stroke: var(--orange); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 30 200; stroke-dashoffset: -110; }
 @media (prefers-reduced-motion: no-preference) {
-  .l4 { animation: open4 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
-  .l3 { animation: open3 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
-  .l1 { animation: open1 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
-  .h1 { animation: hot1 11s 0.9s infinite both; } .s1 { animation: tell1 11s 0.9s infinite both; }
-  .h2 { animation: hot2 11s 0.9s infinite both; } .s2 { animation: tell2 11s 0.9s infinite both; }
-  .h3 { animation: hot3 11s 0.9s infinite both; } .s3 { animation: tell3 11s 0.9s infinite both; }
-  .h4 { animation: hot4 11s 0.9s infinite both; } .s4 { animation: tell4 11s 0.9s infinite both; }
-  .p1 { animation: run1 11s 0.9s linear infinite both; }
-  .p2 { animation: run2 11s 0.9s linear infinite both; }
-  .p3 { animation: run3 11s 0.9s linear infinite both; }
+  figure.is-on .l4, .show:not(.is-used) .is-on .l4 { animation: open4 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+  figure.is-on .l3, .show:not(.is-used) .is-on .l3 { animation: open3 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+  figure.is-on .l1, .show:not(.is-used) .is-on .l1 { animation: open1 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+  .is-on .h1 { animation: hot1 8s 0.5s both; } .is-on .s1 { animation: tell1 8s 0.5s both; }
+  .is-on .h2 { animation: hot2 8s 0.5s both; } .is-on .s2 { animation: tell2 8s 0.5s both; }
+  .is-on .h3 { animation: hot3 8s 0.5s both; } .is-on .s3 { animation: tell3 8s 0.5s both; }
+  .is-on .h4 { animation: hot4 8s 0.5s both; } .is-on .s4 { animation: tell4 8s 0.5s both; }
+  .is-on .p1 { animation: run1 8s 0.5s linear both; }
+  .is-on .p2 { animation: run2 8s 0.5s linear both; }
+  .is-on .p3 { animation: run3 8s 0.5s linear both; }
 }
 @keyframes open4 { from { transform: translateY(190px); } }
 @keyframes open3 { from { transform: translateY(65px); } }
 @keyframes open1 { from { transform: translateY(-125px); } }
-@keyframes hot1 { 0%, 4% { opacity: 0.38; } 9%, 94% { opacity: 1; } 100% { opacity: 0.38; } }
-@keyframes tell1 { 0%, 4% { opacity: 0.8; } 9%, 94% { opacity: 1; } 100% { opacity: 0.8; } }
-@keyframes hot2 { 0%, 22% { opacity: 0.38; } 27%, 94% { opacity: 1; } 100% { opacity: 0.38; } }
-@keyframes tell2 { 0%, 22% { opacity: 0.8; } 27%, 94% { opacity: 1; } 100% { opacity: 0.8; } }
-@keyframes hot3 { 0%, 40% { opacity: 0.38; } 45%, 94% { opacity: 1; } 100% { opacity: 0.38; } }
-@keyframes tell3 { 0%, 40% { opacity: 0.8; } 45%, 94% { opacity: 1; } 100% { opacity: 0.8; } }
-@keyframes hot4 { 0%, 58% { opacity: 0.38; } 63%, 94% { opacity: 1; } 100% { opacity: 0.38; } }
-@keyframes tell4 { 0%, 58% { opacity: 0.8; } 63%, 94% { opacity: 1; } 100% { opacity: 0.8; } }
+@keyframes hot1 { 0%, 4% { opacity: 0.38; } 9%, 100% { opacity: 1; } }
+@keyframes tell1 { 0%, 4% { opacity: 0.8; } 9%, 100% { opacity: 1; } }
+@keyframes hot2 { 0%, 22% { opacity: 0.38; } 27%, 100% { opacity: 1; } }
+@keyframes tell2 { 0%, 22% { opacity: 0.8; } 27%, 100% { opacity: 1; } }
+@keyframes hot3 { 0%, 40% { opacity: 0.38; } 45%, 100% { opacity: 1; } }
+@keyframes tell3 { 0%, 40% { opacity: 0.8; } 45%, 100% { opacity: 1; } }
+@keyframes hot4 { 0%, 58% { opacity: 0.38; } 63%, 100% { opacity: 1; } }
+@keyframes tell4 { 0%, 58% { opacity: 0.8; } 63%, 100% { opacity: 1; } }
 @keyframes run1 { 0%, 12% { stroke-dashoffset: 30; } 23%, 100% { stroke-dashoffset: -110; } }
 @keyframes run2 { 0%, 30% { stroke-dashoffset: 30; } 41%, 100% { stroke-dashoffset: -110; } }
 @keyframes run3 { 0%, 48% { stroke-dashoffset: 30; } 59%, 100% { stroke-dashoffset: -110; } }

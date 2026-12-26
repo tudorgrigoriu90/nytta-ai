@@ -121,3 +121,36 @@
     if (e.key === "Escape" && !popup.hidden) hidePopup();
   });
 })();
+
+/* Front page: five ideas to switch between. Moves on by itself until someone chooses. */
+(function () {
+  var show = document.querySelector('.show');
+  if (!show) return;
+  var tabs = [].slice.call(show.querySelectorAll('[role="tab"]'));
+  var panels = [].slice.call(show.querySelectorAll('[role="tabpanel"]'));
+  var now = 0, timer = null;
+  function pick(i) {
+    now = (i + tabs.length) % tabs.length;
+    show.classList.add('is-used');
+    tabs.forEach(function (t, k) {
+      t.setAttribute('aria-selected', String(k === now));
+      t.tabIndex = k === now ? 0 : -1;
+      panels[k].classList.toggle('is-on', k === now);
+    });
+  }
+  function stop() { clearInterval(timer); timer = null; }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { stop(); pick(i); });
+    t.addEventListener('keydown', function (e) {
+      var to = { ArrowRight: now + 1, ArrowLeft: now - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault(); stop(); pick(to); tabs[now].focus();
+    });
+  });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  timer = setInterval(function () {
+    var r = show.getBoundingClientRect();
+    if (document.hidden || r.bottom < 0 || r.top > innerHeight || show.matches(':hover, :focus-within')) return;
+    pick(now + 1);
+  }, 10000);
+})();
