@@ -3,8 +3,8 @@
   "use strict";
   var KEY = "nytta-lang";
   var EN = {
-    title: "AI consulting for small businesses – free analysis | Nytta AI",
-    description: "AI consultants in Växjö, Sweden. Free first analysis. We build software, AI and IoT, and offer team augmentation for development teams."
+    title: "AI consulting and technical partner | Nytta AI",
+    description: "AI consultants in Växjö, Sweden. We build software, AI and IoT as if it were our own product, and strengthen development teams. Free first analysis."
   };
 
   // The front page used to hold these sections; keep old links working.
