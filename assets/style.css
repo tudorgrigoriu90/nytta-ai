@@ -773,7 +773,7 @@ div[data-i18n] { --i18n-display: block; }
 .hero-small { padding: 64px 0 40px; }
 .hero-small h1 { font-size: clamp(32px, 4.6vw, 46px); }
 .section-head p + p { margin-top: 14px; }
-.section-head p a, .more a, .plain-list a, .faq a, .footer-brand a { text-decoration: underline; text-underline-offset: 3px; }
+.section-head p a, .service-card a, .more a, .plain-list a, .faq a, .footer-brand a { text-decoration: underline; text-underline-offset: 3px; }
 .more { margin: 28px 0 0; display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 15px; }
 .grid-2 { grid-template-columns: 1fr; }
 @media (min-width: 760px) { .grid-2 { grid-template-columns: 1fr 1fr; } }

@@ -4,7 +4,7 @@
   var KEY = "nytta-lang";
   var EN = {
     title: "AI consulting for small businesses – free analysis | Nytta AI",
-    description: "AI consultants in Växjö, Sweden. Free first analysis and a written plan. We build software, AI and IoT. Call +46 707 97 55 92."
+    description: "AI consultants in Växjö, Sweden. Free first analysis. We build software, AI and IoT, and offer team augmentation for development teams."
   };
 
   // The front page used to hold these sections; keep old links working.
