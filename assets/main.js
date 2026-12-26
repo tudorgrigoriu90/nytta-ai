@@ -1,41 +1,11 @@
-/* Language switch: only on pages that carry both languages (/konsult/). */
+/* Keep links to the old addresses working. */
 (function () {
   "use strict";
-  var KEY = "nytta-lang";
-  var EN = {
-    title: "AI consulting and technical partner | Nytta AI",
-    description: "AI consultants in Växjö, Sweden. We build software, AI and IoT as if it were our own product, and strengthen development teams. Free first analysis."
-  };
-
-  // The front page used to hold these sections; keep old links working.
   if (location.pathname === "/" && /^#(about|process)$/.test(location.hash)) {
     location.replace("/konsult/" + location.hash);
-    return;
+  } else if (location.pathname === "/konsult/" && new URLSearchParams(location.search).get("lang") === "en") {
+    location.replace("/en/consulting/" + location.hash);
   }
-
-  var buttons = document.querySelectorAll(".lang-switch button");
-  if (!buttons.length) return;
-  var desc = document.querySelector('meta[name="description"]');
-  var SV = { title: document.title, description: desc.content };
-
-  function apply(lang) {
-    var meta = lang === "en" ? EN : SV;
-    document.documentElement.lang = lang;
-    document.title = meta.title;
-    desc.content = meta.description;
-    buttons.forEach(function (b) {
-      b.setAttribute("aria-current", b.dataset.lang === lang ? "true" : "false");
-    });
-    try { localStorage.setItem(KEY, lang); } catch (e) { /* storage unavailable */ }
-  }
-
-  // Swedish unless the visitor chose English, so crawlers always see the Swedish page.
-  var chosen = new URLSearchParams(location.search).get("lang");
-  try { chosen = chosen || localStorage.getItem(KEY); } catch (e) { /* storage unavailable */ }
-  if (chosen === "en") apply("en");
-  buttons.forEach(function (b) {
-    b.addEventListener("click", function () { apply(b.dataset.lang); });
-  });
 })();
 
 /* Google Analytics loads only after the visitor accepts. */
@@ -85,7 +55,7 @@
       box.setAttribute("role", "region");
       box.setAttribute("aria-label", "Cookies");
       box.innerHTML = '<div class="consent-inner"><p>' +
-        (en ? 'May we use Google Analytics cookies to see how the site is used? <a href="/om/#cookies">Read more (Swedish)</a>'
+        (en ? 'May we use Google Analytics cookies to see how the site is used? <a href="/en/about/#cookies">Read more</a>'
             : 'Får vi använda cookies från Google Analytics för att se hur webbplatsen används? <a href="/om/#cookies">Läs mer</a>') +
         '</p><div class="consent-actions"><button type="button" class="btn btn-secondary" data-consent="no">' + (en ? "No thanks" : "Nej tack") +
         '</button><button type="button" class="btn btn-secondary" data-consent="yes">' + (en ? "Accept" : "Godkänn") + "</button></div></div>";

@@ -1,8 +1,73 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://nytta-ai.se/</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://nytta-ai.se/konsult/</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://nytta-ai.se/appar/</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://nytta-ai.se/nearby/</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://nytta-ai.se/om/</loc><lastmod>2026-12-26</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://nytta-ai.se/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://nytta-ai.se/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nytta-ai.se/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nytta-ai.se/en/"/>
+  </url>
+  <url>
+    <loc>https://nytta-ai.se/en/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://nytta-ai.se/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nytta-ai.se/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nytta-ai.se/en/"/>
+  </url>
+  <url>
+    <loc>https://nytta-ai.se/konsult/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://nytta-ai.se/konsult/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nytta-ai.se/en/consulting/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nytta-ai.se/en/consulting/"/>
+  </url>
+  <url>
+    <loc>https://nytta-ai.se/en/consulting/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://nytta-ai.se/konsult/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nytta-ai.se/en/consulting/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nytta-ai.se/en/consulting/"/>
+  </url>
+  <url>
+    <loc>https://nytta-ai.se/appar/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://nytta-ai.se/appar/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nytta-ai.se/en/apps/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nytta-ai.se/en/apps/"/>
+  </url>
+  <url>
+    <loc>https://nytta-ai.se/en/apps/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://nytta-ai.se/appar/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nytta-ai.se/en/apps/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nytta-ai.se/en/apps/"/>
+  </url>
+  <url>
+    <loc>https://nytta-ai.se/nearby/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://nytta-ai.se/nearby/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nytta-ai.se/en/nearby/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nytta-ai.se/en/nearby/"/>
+  </url>
+  <url>
+    <loc>https://nytta-ai.se/en/nearby/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://nytta-ai.se/nearby/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nytta-ai.se/en/nearby/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nytta-ai.se/en/nearby/"/>
+  </url>
+  <url>
+    <loc>https://nytta-ai.se/om/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://nytta-ai.se/om/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nytta-ai.se/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nytta-ai.se/en/about/"/>
+  </url>
+  <url>
+    <loc>https://nytta-ai.se/en/about/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://nytta-ai.se/om/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nytta-ai.se/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nytta-ai.se/en/about/"/>
+  </url>
 </urlset>

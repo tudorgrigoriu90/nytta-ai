@@ -131,33 +131,6 @@ section { position: relative; }
 }
 .nav-links a:hover { color: var(--ink); }
 
-.lang-switch {
-  display: flex;
-  gap: 2px;
-  background: var(--paper-dim);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 3px;
-}
-
-.lang-switch button {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.03em;
-  border: none;
-  background: transparent;
-  color: var(--gray);
-  padding: 6px 10px;
-  border-radius: 2px;
-  cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease;
-}
-.lang-switch button:hover { color: var(--ink); }
-.lang-switch button[aria-current="true"] {
-  background: var(--ink);
-  color: var(--paper);
-}
-
 .nav-cta {
   display: none;
 }
@@ -631,23 +604,6 @@ section { position: relative; }
   html { scroll-behavior: auto; }
   * { transition: none !important; animation: none !important; }
 }
-
-/* language content visibility, handled via [data-i18n] attr matching <html lang> */
-[data-i18n] { display: none !important; }
-
-html[lang="en"] [data-i18n="en"],
-html[lang="sv"] [data-i18n="sv"] {
-  display: var(--i18n-display, block) !important;
-}
-
-/* restore correct inner display per tag type */
-span[data-i18n] { --i18n-display: inline; }
-em[data-i18n] { --i18n-display: inline; }
-strong[data-i18n] { --i18n-display: inline; }
-a[data-i18n] { --i18n-display: inline-flex; }
-p[data-i18n] { --i18n-display: block; }
-h1[data-i18n], h2[data-i18n], h3[data-i18n], h4[data-i18n] { --i18n-display: block; }
-div[data-i18n] { --i18n-display: block; }
 
 /* ============================================
    PARTNER POPUP

@@ -4,7 +4,8 @@
 
 Nytta AI marketing site — a static site with no build step; deployed as-is.
 
-- `/` front page, `/konsult/` consulting (Swedish + English), `/appar/` app overview, `/nearby/` Nearby product page, `/om/` about and cookies. Shared `assets/style.css` and `assets/main.js`; header and footer are repeated in each page.
+- `/` front page, `/konsult/` consulting, `/appar/` app overview, `/nearby/` Nearby product page, `/om/` about and cookies. Shared `assets/style.css` and `assets/main.js`; header and footer are repeated in each page.
+- Every page exists in Swedish and English: `/en/`, `/en/consulting/`, `/en/apps/`, `/en/nearby/`, `/en/about/`. Change both, and keep the `hreflang` links and `sitemap.xml` in step.
 - `nearby/privacy/`, `nearby/terms/` and `nearby/delete-account/` are generated from the `nearlife` repo. Do not edit them here.
 - Kubi's own page is `kubi.nytta-ai.se`, built from the `bokstavsjakt` repo.
 - No Arabic on the site. New pages go in `sitemap.xml` and, if important, `llms.txt`.
