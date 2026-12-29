@@ -240,6 +240,13 @@ section { position: relative; }
 .app-panel { border-radius: var(--radius-panel); overflow: hidden; display: flex; flex-direction: column; color: #fff; }
 .app-nearby, .hero-nearby { background: #1c4a33; }
 .app-kubi { background: #22508c; }
+.app-valvia { background: #0b5550; }
+.app-copy > .app-note { margin: 18px 0 0; font-size: 16px; line-height: 1.4; }
+@media (min-width: 900px) {
+  .app-valvia { grid-column: 1 / -1; flex-direction: row; }
+  .app-valvia .app-copy { flex: 1; padding-bottom: clamp(26px, 3.4vw, 48px); }
+  .app-valvia .app-shots { flex: 1; margin: 0; height: auto; min-height: 420px; }
+}
 .app-copy { padding: clamp(26px, 3.4vw, 48px); padding-bottom: 0; }
 .app-top { display: flex; align-items: center; gap: 18px; }
 .app-top img { border-radius: 18px; width: 72px; height: 72px; }
